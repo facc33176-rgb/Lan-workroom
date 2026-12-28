@@ -77,7 +77,7 @@ mkdir -p "$FE/src/__verifier__"; cp "$HERE"/tests_frontend/* "$FE/src/__verifier
 cp "$HERE/vitest.verifier.config.mjs" "$FE/"
 if (cd "$FE" && ./node_modules/.bin/vitest run --config vitest.verifier.config.mjs) >"$LOG/frontend" 2>&1
 then stage "frontend tests ($(grep -Eo 'Tests +[0-9]+ passed' "$LOG/frontend" | grep -Eo '[0-9]+') passed)" PASS
-else stage "frontend tests: $(grep -E 'Tests ' "$LOG/frontend" | sed 's/^ *Tests *//;s/  */ /g')" FAIL; grep -E '^ +×' "$LOG/frontend" | head -20; fi
+else stage "frontend tests: $(grep -E '^ +Tests ' "$LOG/frontend" | sed 's/^ *Tests *//;s/  */ /g')" FAIL; grep -E '^ +×' "$LOG/frontend" | head -20; fi
 
 # 8. frontend still builds for production
 if (cd "$FE" && ./node_modules/.bin/vite build --outDir "$WORK/dist" --logLevel error) >"$LOG/build" 2>&1; then stage "frontend production build" PASS
