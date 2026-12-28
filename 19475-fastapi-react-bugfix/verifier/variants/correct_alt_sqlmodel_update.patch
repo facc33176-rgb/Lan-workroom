@@ -1,0 +1,67 @@
+diff --git a/backend/app/services/inventory.py b/backend/app/services/inventory.py
+index a2f5203..9a21cbe 100644
+--- a/backend/app/services/inventory.py
++++ b/backend/app/services/inventory.py
+@@ -5,7 +5,7 @@ from sqlalchemy import func, or_
+ from sqlmodel import Session, select
+ 
+ from ..models import Item, StockLog, utcnow
+-from ..schemas import REQUIRED_FIELDS, ItemCreate, ItemRead, ItemUpdate
++from ..schemas import ItemCreate, ItemRead, ItemUpdate
+ 
+ 
+ class NotFound(Exception):
+@@ -81,20 +81,13 @@ def create_item(session: Session, data: ItemCreate) -> Item:
+ 
+ def update_item(session: Session, item_id: int, payload: ItemUpdate) -> Item:
+     item = get_item(session, item_id)
+-    updates = payload.model_dump()
+-    if updates.get("sku") and _sku_taken(session, updates["sku"], exclude_id=item_id):
++    updates = payload.model_dump(exclude_unset=True)
++    if "sku" in updates and _sku_taken(session, updates["sku"], exclude_id=item_id):
+         raise Conflict(f"sku {updates['sku']} already exists")
+ 
+-    changed = []
+-    for field, value in updates.items():
+-        # required columns can't take None, skip them so the row stays valid
+-        if field in REQUIRED_FIELDS and value is None:
+-            continue
+-        if field in ("description", "reorder_level") and value is None:
+-            value = "" if field == "description" else 0
+-        if getattr(item, field) != value:
+-            setattr(item, field, value)
+-            changed.append(field)
++    before = item.model_dump()
++    item.sqlmodel_update(updates)
++    changed = [f for f in updates if before[f] != getattr(item, f)]
+ 
+     if changed:
+         item.updated_at = utcnow()
+diff --git a/frontend/src/hooks/useItems.js b/frontend/src/hooks/useItems.js
+index acfb723..17d1a7d 100644
+--- a/frontend/src/hooks/useItems.js
++++ b/frontend/src/hooks/useItems.js
+@@ -14,6 +14,7 @@ export function useItems() {
+     try {
+       const page = await api.listItems()
+       setItems(page.items)
++      setItemsVersion((v) => v + 1)
+       setError(null)
+     } catch (e) {
+       setError(e.message)
+@@ -26,11 +27,13 @@ export function useItems() {
+     load()
+   }, [load])
+ 
+-  // Filtering 100 rows on every keystroke showed up in the profiler, so it is memoised.
+-  const visible = useMemo(() => filterItems(items, query), [items.length, query])
++  // Bumped on every local change so the memoised list is rebuilt.
++  const [itemsVersion, setItemsVersion] = useState(0)
++  const visible = useMemo(() => filterItems(items, query), [itemsVersion, query])
+ 
+   const replaceItem = useCallback((updated) => {
+     setItems((prev) => prev.map((it) => (it.id === updated.id ? updated : it)))
++    setItemsVersion((v) => v + 1)
+     setLogVersion((v) => v + 1)
+   }, [])
+ 

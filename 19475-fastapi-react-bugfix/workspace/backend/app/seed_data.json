@@ -1,0 +1,254 @@
+[
+ {
+  "sku": "SKU-0001",
+  "name": "Gel Pen Blue",
+  "category": "Stationery",
+  "description": "Demo item 1. Fictional data for the exercise.",
+  "price": 16.88,
+  "quantity": 19,
+  "reorder_level": 15
+ },
+ {
+  "sku": "SKU-0002",
+  "name": "Spiral Notebook A5",
+  "category": "Stationery",
+  "description": "Demo item 2. Fictional data for the exercise.",
+  "price": 32.42,
+  "quantity": 9,
+  "reorder_level": 0
+ },
+ {
+  "sku": "SKU-0003",
+  "name": "Sticky Notes 3x3",
+  "category": "Stationery",
+  "description": "Demo item 3. Fictional data for the exercise.",
+  "price": 18.87,
+  "quantity": 7,
+  "reorder_level": 5
+ },
+ {
+  "sku": "SKU-0004",
+  "name": "Desk Stapler",
+  "category": "Stationery",
+  "description": "Demo item 4. Fictional data for the exercise.",
+  "price": 3.28,
+  "quantity": 55,
+  "reorder_level": 15
+ },
+ {
+  "sku": "SKU-0005",
+  "name": "Highlighter Set",
+  "category": "Stationery",
+  "description": "Demo item 5. Fictional data for the exercise.",
+  "price": 4.82,
+  "quantity": 11,
+  "reorder_level": 15
+ },
+ {
+  "sku": "SKU-0006",
+  "name": "Bamboo Cutting Board",
+  "category": "Kitchen",
+  "description": "Demo item 6. Fictional data for the exercise.",
+  "price": 4.31,
+  "quantity": 72,
+  "reorder_level": 0
+ },
+ {
+  "sku": "SKU-0007",
+  "name": "Silicone Spatula",
+  "category": "Kitchen",
+  "description": "Demo item 7. Fictional data for the exercise.",
+  "price": 46.5,
+  "quantity": 80,
+  "reorder_level": 0
+ },
+ {
+  "sku": "SKU-0008",
+  "name": "Glass Jar 500ml",
+  "category": "Kitchen",
+  "description": "Demo item 8. Fictional data for the exercise.",
+  "price": 28.91,
+  "quantity": 50,
+  "reorder_level": 0
+ },
+ {
+  "sku": "SKU-0009",
+  "name": "Tea Towel Pack",
+  "category": "Kitchen",
+  "description": "Demo item 9. Fictional data for the exercise.",
+  "price": 47.87,
+  "quantity": 5,
+  "reorder_level": 5
+ },
+ {
+  "sku": "SKU-0010",
+  "name": "Measuring Cups",
+  "category": "Kitchen",
+  "description": "Demo item 10. Fictional data for the exercise.",
+  "price": 15.26,
+  "quantity": 18,
+  "reorder_level": 0
+ },
+ {
+  "sku": "SKU-0011",
+  "name": "Watering Can 5L",
+  "category": "Garden",
+  "description": "Demo item 11. Fictional data for the exercise.",
+  "price": 28.62,
+  "quantity": 71,
+  "reorder_level": 5
+ },
+ {
+  "sku": "SKU-0012",
+  "name": "Pruning Shears",
+  "category": "Garden",
+  "description": "Demo item 12. Fictional data for the exercise.",
+  "price": 6.4,
+  "quantity": 73,
+  "reorder_level": 5
+ },
+ {
+  "sku": "SKU-0013",
+  "name": "Seed Tray 24",
+  "category": "Garden",
+  "description": "Demo item 13. Fictional data for the exercise.",
+  "price": 19.19,
+  "quantity": 70,
+  "reorder_level": 0
+ },
+ {
+  "sku": "SKU-0014",
+  "name": "Garden Gloves M",
+  "category": "Garden",
+  "description": "Demo item 14. Fictional data for the exercise.",
+  "price": 28.31,
+  "quantity": 79,
+  "reorder_level": 5
+ },
+ {
+  "sku": "SKU-0015",
+  "name": "Plant Labels",
+  "category": "Garden",
+  "description": "Demo item 15. Fictional data for the exercise.",
+  "price": 25.08,
+  "quantity": 68,
+  "reorder_level": 15
+ },
+ {
+  "sku": "SKU-0016",
+  "name": "Tape Measure 5m",
+  "category": "Tools",
+  "description": "Demo item 16. Fictional data for the exercise.",
+  "price": 38.42,
+  "quantity": 59,
+  "reorder_level": 15
+ },
+ {
+  "sku": "SKU-0017",
+  "name": "Screwdriver Set",
+  "category": "Tools",
+  "description": "Demo item 17. Fictional data for the exercise.",
+  "price": 18.68,
+  "quantity": 31,
+  "reorder_level": 5
+ },
+ {
+  "sku": "SKU-0018",
+  "name": "Spirit Level 60cm",
+  "category": "Tools",
+  "description": "Demo item 18. Fictional data for the exercise.",
+  "price": 34.7,
+  "quantity": 31,
+  "reorder_level": 0
+ },
+ {
+  "sku": "SKU-0019",
+  "name": "Utility Knife",
+  "category": "Tools",
+  "description": "Demo item 19. Fictional data for the exercise.",
+  "price": 28.79,
+  "quantity": 67,
+  "reorder_level": 15
+ },
+ {
+  "sku": "SKU-0020",
+  "name": "Allen Key Set",
+  "category": "Tools",
+  "description": "Demo item 20. Fictional data for the exercise.",
+  "price": 43.07,
+  "quantity": 57,
+  "reorder_level": 10
+ },
+ {
+  "sku": "SKU-0021",
+  "name": "Wooden Puzzle",
+  "category": "Toys",
+  "description": "Demo item 21. Fictional data for the exercise.",
+  "price": 30.43,
+  "quantity": 9,
+  "reorder_level": 0
+ },
+ {
+  "sku": "SKU-0022",
+  "name": "Kite Diamond",
+  "category": "Toys",
+  "description": "Demo item 22. Fictional data for the exercise.",
+  "price": 25.82,
+  "quantity": 21,
+  "reorder_level": 10
+ },
+ {
+  "sku": "SKU-0023",
+  "name": "Bubble Wand",
+  "category": "Toys",
+  "description": "Demo item 23. Fictional data for the exercise.",
+  "price": 8.72,
+  "quantity": 62,
+  "reorder_level": 15
+ },
+ {
+  "sku": "SKU-0024",
+  "name": "Marble Bag",
+  "category": "Toys",
+  "description": "Demo item 24. Fictional data for the exercise.",
+  "price": 3.36,
+  "quantity": 9,
+  "reorder_level": 10
+ },
+ {
+  "sku": "SKU-0025",
+  "name": "Paper Plane Kit",
+  "category": "Toys",
+  "description": "Demo item 25. Fictional data for the exercise.",
+  "price": 17.66,
+  "quantity": 44,
+  "reorder_level": 15
+ },
+ {
+  "sku": "SKU-0026",
+  "name": "Gift Wrap Roll",
+  "category": null,
+  "description": "Demo item 26. Fictional data for the exercise.",
+  "price": 29.05,
+  "quantity": 58,
+  "reorder_level": 0
+ },
+ {
+  "sku": "SKU-0027",
+  "name": "Spare Batteries AA",
+  "category": null,
+  "description": "Demo item 27. Fictional data for the exercise.",
+  "price": 41.4,
+  "quantity": 34,
+  "reorder_level": 15
+ },
+ {
+  "sku": "SKU-0028",
+  "name": "Mystery Box",
+  "category": null,
+  "description": "Demo item 28. Fictional data for the exercise.",
+  "price": 34.61,
+  "quantity": 8,
+  "reorder_level": 0
+ }
+]

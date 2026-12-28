@@ -1,0 +1,64 @@
+diff --git a/backend/app/services/inventory.py b/backend/app/services/inventory.py
+index a2f5203..f554049 100644
+--- a/backend/app/services/inventory.py
++++ b/backend/app/services/inventory.py
+@@ -5,7 +5,7 @@ from sqlalchemy import func, or_
+ from sqlmodel import Session, select
+ 
+ from ..models import Item, StockLog, utcnow
+-from ..schemas import REQUIRED_FIELDS, ItemCreate, ItemRead, ItemUpdate
++from ..schemas import ItemCreate, ItemRead, ItemUpdate
+ 
+ 
+ class NotFound(Exception):
+@@ -81,20 +81,18 @@ def create_item(session: Session, data: ItemCreate) -> Item:
+ 
+ def update_item(session: Session, item_id: int, payload: ItemUpdate) -> Item:
+     item = get_item(session, item_id)
+-    updates = payload.model_dump()
+-    if updates.get("sku") and _sku_taken(session, updates["sku"], exclude_id=item_id):
+-        raise Conflict(f"sku {updates['sku']} already exists")
++    sent = payload.model_fields_set  # names the client put in the JSON body
++    new_sku = payload.sku if "sku" in sent else None
++    if new_sku and _sku_taken(session, new_sku, exclude_id=item_id):
++        raise Conflict(f"sku {new_sku} already exists")
+ 
+     changed = []
+-    for field, value in updates.items():
+-        # required columns can't take None, skip them so the row stays valid
+-        if field in REQUIRED_FIELDS and value is None:
++    for field in sorted(sent):
++        value = getattr(payload, field)
++        if getattr(item, field) == value:
+             continue
+-        if field in ("description", "reorder_level") and value is None:
+-            value = "" if field == "description" else 0
+-        if getattr(item, field) != value:
+-            setattr(item, field, value)
+-            changed.append(field)
++        setattr(item, field, value)
++        changed.append(field)
+ 
+     if changed:
+         item.updated_at = utcnow()
+diff --git a/frontend/src/hooks/useItems.js b/frontend/src/hooks/useItems.js
+index acfb723..73cde5a 100644
+--- a/frontend/src/hooks/useItems.js
++++ b/frontend/src/hooks/useItems.js
+@@ -1,4 +1,4 @@
+-import { useCallback, useEffect, useMemo, useState } from 'react'
++import { useCallback, useEffect, useState } from 'react'
+ import * as api from '../api/client.js'
+ import { filterItems } from './filterItems.js'
+ 
+@@ -26,8 +26,8 @@ export function useItems() {
+     load()
+   }, [load])
+ 
+-  // Filtering 100 rows on every keystroke showed up in the profiler, so it is memoised.
+-  const visible = useMemo(() => filterItems(items, query), [items.length, query])
++  // Filtering ~100 rows is cheap; computing it on every render keeps it in sync with items.
++  const visible = filterItems(items, query)
+ 
+   const replaceItem = useCallback((updated) => {
+     setItems((prev) => prev.map((it) => (it.id === updated.id ? updated : it)))

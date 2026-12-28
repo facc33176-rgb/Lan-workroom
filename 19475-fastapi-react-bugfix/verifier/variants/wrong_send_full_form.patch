@@ -1,0 +1,33 @@
+diff --git a/frontend/src/components/editDiff.js b/frontend/src/components/editDiff.js
+index 9f4bda9..6340c62 100644
+--- a/frontend/src/components/editDiff.js
++++ b/frontend/src/components/editDiff.js
+@@ -1,6 +1,14 @@
+ // Turn the edit form into a PATCH body that only carries fields the user changed.
+ // An emptied category becomes null (clears it); price and reorder level are numbers.
+ export function buildPatch(original, form) {
++  // send everything so the server never sees a partial body
++  return {
++    name: form.name.trim(),
++    category: form.category.trim() === '' ? null : form.category.trim(),
++    description: form.description,
++    price: Number(form.price),
++    reorder_level: Number(form.reorder_level),
++  }
+   const patch = {}
+   if (form.name.trim() !== original.name) patch.name = form.name.trim()
+   const cat = form.category.trim() === '' ? null : form.category.trim()
+diff --git a/frontend/src/hooks/useItems.js b/frontend/src/hooks/useItems.js
+index acfb723..768b0b3 100644
+--- a/frontend/src/hooks/useItems.js
++++ b/frontend/src/hooks/useItems.js
+@@ -27,7 +27,8 @@ export function useItems() {
+   }, [load])
+ 
+   // Filtering 100 rows on every keystroke showed up in the profiler, so it is memoised.
+-  const visible = useMemo(() => filterItems(items, query), [items.length, query])
++  // It must depend on the items array itself: a save replaces one row but keeps the length.
++  const visible = useMemo(() => filterItems(items, query), [items, query])
+ 
+   const replaceItem = useCallback((updated) => {
+     setItems((prev) => prev.map((it) => (it.id === updated.id ? updated : it)))

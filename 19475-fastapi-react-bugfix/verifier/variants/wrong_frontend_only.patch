@@ -1,0 +1,14 @@
+diff --git a/frontend/src/hooks/useItems.js b/frontend/src/hooks/useItems.js
+index acfb723..768b0b3 100644
+--- a/frontend/src/hooks/useItems.js
++++ b/frontend/src/hooks/useItems.js
+@@ -27,7 +27,8 @@ export function useItems() {
+   }, [load])
+ 
+   // Filtering 100 rows on every keystroke showed up in the profiler, so it is memoised.
+-  const visible = useMemo(() => filterItems(items, query), [items.length, query])
++  // It must depend on the items array itself: a save replaces one row but keeps the length.
++  const visible = useMemo(() => filterItems(items, query), [items, query])
+ 
+   const replaceItem = useCallback((updated) => {
+     setItems((prev) => prev.map((it) => (it.id === updated.id ? updated : it)))
