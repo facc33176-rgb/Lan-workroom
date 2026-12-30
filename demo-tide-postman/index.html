@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#071226" />
+    <meta name="description" content="潮汐邮差：退潮时，提灯穿过海底小镇，把信送到唯一亮着灯的人家。" />
+    <title>潮汐邮差 · 退潮时送信的小镇</title>
+    <script type="module" crossorigin src="./assets/index-WQkfZoo7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cue50pNN.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage" aria-hidden="true"></div>
+
+      <div id="ui">
+        <!-- ===== HUD ===== -->
+        <div id="hud" class="hidden">
+          <div class="hud-card hud-left">
+            <div class="night-line"><span class="moon-dot"></span><span id="hud-night">第 1 夜</span></div>
+            <div class="hud-row" id="hud-letters" aria-label="剩余信件"></div>
+            <div class="hud-row" id="hud-flames" aria-label="灯油"></div>
+          </div>
+
+          <div class="hud-center">
+            <div class="tide-card" id="tide-card">
+              <div class="tide-top">
+                <span class="tide-phase" id="tide-phase">低潮</span>
+                <span class="tide-label" id="tide-label">退潮剩 0:58</span>
+              </div>
+              <div class="tide-bar">
+                <div class="tide-fill" id="tide-fill"></div>
+                <div class="tide-marker" id="tide-marker"></div>
+              </div>
+            </div>
+            <div class="score-row">
+              <div class="score-main"><span id="hud-score">0</span><span class="score-unit">分</span></div>
+              <div class="combo-pill" id="combo-pill">连送 ×2</div>
+            </div>
+            <div class="tower-chip" id="tower-chip">
+              <svg viewBox="0 0 16 18" width="13" height="15" aria-hidden="true"><path d="M8 1.2c-.9 0-1.5.8-1.5 1.8v.5C4.1 4.2 2.9 6.3 2.9 9v3.1L1.5 14v1.1h13V14l-1.4-1.9V9c0-2.7-1.2-4.8-3.6-5.5V3c0-1-.6-1.8-1.5-1.8zM5.9 16.2a2.1 2.1 0 0 0 4.2 0H5.9z" fill="currentColor"/></svg>
+              <span id="tower-chip-text">避难所 · 山顶钟楼</span>
+            </div>
+          </div>
+
+          <div class="hud-right">
+            <div class="best-chip">最高 <span id="hud-best">0</span></div>
+            <button id="btn-mute" class="icon-btn" title="静音 (M)" aria-label="静音">
+              <svg class="ico-on" viewBox="0 0 24 24" width="20" height="20"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path d="M15.5 9a4.4 4.4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="ico-off" viewBox="0 0 24 24" width="20" height="20"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path d="M16 9.2l5 5.6M21 9.2l-5 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </button>
+            <button id="btn-pause" class="icon-btn" title="暂停 (Esc)" aria-label="暂停">
+              <svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="4.2" height="14" rx="1.4" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ===== 底部提示 / 送信提示 ===== -->
+        <div id="hint" class="hint"></div>
+        <div id="prompt" class="prompt"><span class="keycap">E</span><span id="prompt-text">把信投进信箱</span></div>
+
+        <!-- ===== 夜空横幅 / 开场卡 ===== -->
+        <div id="banner" class="banner"><div class="banner-title" id="banner-title"></div><div class="banner-sub" id="banner-sub"></div></div>
+        <div id="intro-card" class="intro-card">
+          <div class="intro-night" id="intro-night">第 1 夜</div>
+          <div class="intro-sub" id="intro-sub">今晚 3 封信 · 退潮约 55 秒</div>
+        </div>
+
+        <!-- ===== 世界坐标浮字 / 屏幕效果 ===== -->
+        <div id="floaters"></div>
+        <div id="wet-vignette"></div>
+        <div id="sweep-flash"></div>
+        <div id="flood-wipe"></div>
+        <div id="curtain"></div>
+
+        <!-- ===== 触屏控制 ===== -->
+        <div id="touch-controls">
+          <div id="joy-zone">
+            <div id="joy-base"><div id="joy-knob"></div></div>
+          </div>
+          <button id="btn-cam" aria-label="转视角">
+            <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.2 4.6v5.2h5.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
+            <span>视角</span>
+          </button>
+          <button id="btn-deliver" aria-label="送信">
+            <svg viewBox="0 0 24 18" width="30" height="23"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 3.5 L12 10.5 L21.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span>送信</span>
+          </button>
+        </div>
+
+        <!-- ===== 标题界面 ===== -->
+        <div id="screen-title" class="screen show">
+          <div class="title-wrap">
+            <div class="title-kicker">退潮时分的海底小镇</div>
+            <h1 class="game-title">潮汐邮差</h1>
+            <p class="title-sub">海水退下去几分钟，露出一座海底小镇。<br />只有等信的人家亮着灯——提着灯，把信送到他们手里；<br class="desk-only" />涨潮时，奔向山顶那座淹不到的钟楼。</p>
+            <div class="howto">
+              <div class="howto-item"><b>走</b><span>WASD / 方向键 / 左下摇杆；镇子是座山坡，石阶上下</span></div>
+              <div class="howto-item"><b>送</b><span>靠近亮灯人家，按 E / 空格 / 触屏「送信」按钮</span></div>
+              <div class="howto-item"><b>看</b><span>拖动或右侧「视角」键转视角（点一下朝面朝方向）；滚轮 / 双指缩放；挡路房子会变透明</span></div>
+              <div class="howto-item"><b>潮</b><span>低处先淹、高处后淹；涨潮时跑进山顶钟楼就安全，没跑到才会被卷走</span></div>
+            </div>
+            <div class="title-actions">
+              <button id="btn-start" class="btn-primary">开始送信</button>
+              <div class="title-best">最高分 <span id="title-best">0</span></div>
+            </div>
+          </div>
+          <div class="title-foot">低多边形 · 程序化山坡小镇 · 每夜重排</div>
+        </div>
+
+        <!-- ===== 夜晚结算 ===== -->
+        <div id="screen-summary" class="screen dim">
+          <div class="card result-card">
+            <div class="card-kicker" id="sum-kicker">第 1 夜 · 潮水回来了</div>
+            <h2 class="card-title" id="sum-title">送出了 2 / 3 封</h2>
+            <div class="sum-rows">
+              <div class="sum-row"><span>送信得分</span><b id="sum-letters">0</b></div>
+              <div class="sum-row"><span>连送奖励</span><b id="sum-combo">+0</b></div>
+              <div class="sum-row" id="sum-full-row"><span>满灯奖励 + 剩余时间</span><b id="sum-full">+0</b></div>
+              <div class="sum-row total"><span>今夜合计</span><b id="sum-total">0</b></div>
+              <div class="sum-row"><span>总分</span><b id="sum-score">0</b></div>
+            </div>
+            <div class="sum-note" id="sum-note"></div>
+            <button id="btn-next" class="btn-primary">等潮水退去 →</button>
+          </div>
+        </div>
+
+        <!-- ===== 游戏结束 ===== -->
+        <div id="screen-gameover" class="screen dim">
+          <div class="card result-card">
+            <div class="card-kicker">灯油耗尽了</div>
+            <h2 class="card-title">潮水把你的灯熄灭了</h2>
+            <p class="go-text">三盏灯油都被浪卷走了。小镇会在下一夜重新露出——换一副路，换一批等你的人家。</p>
+            <div class="sum-rows">
+              <div class="sum-row"><span>坚持到</span><b id="go-night">第 1 夜</b></div>
+              <div class="sum-row"><span>共送出</span><b id="go-letters">0 封</b></div>
+              <div class="sum-row total"><span>总分</span><b id="go-score">0</b></div>
+              <div class="sum-row"><span>最高分</span><b id="go-best">0</b></div>
+            </div>
+            <button id="btn-restart" class="btn-primary">再当一晚邮差</button>
+          </div>
+        </div>
+
+        <!-- ===== 暂停 ===== -->
+        <div id="screen-pause" class="screen dim">
+          <div class="card pause-card">
+            <div class="card-kicker">暂停</div>
+            <h2 class="card-title">潮水在等你</h2>
+            <p class="go-text">点继续回到小镇。潮汐计时已停住。</p>
+            <div class="pause-actions">
+              <button id="btn-resume" class="btn-primary">继续送信</button>
+              <button id="btn-quit" class="btn-ghost">重新开始</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
